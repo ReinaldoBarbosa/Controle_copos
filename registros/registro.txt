@@ -1,0 +1,27 @@
+Copa Fábrica - 100/50
+Pc - 50/50
+IAT - 50
+PAL - 50
+Recebimento - 50
+Vestiario - 50
+K.A - 50
+Planners - 50
+Copa CT1A - 50/50
+Copa CT2A - 50/50
+Recepção - 50
+Portaria - 50/50
+Ambulatorio - 50/50
+TI - 50
+Aruanã - 1000/1000
+BSC - 1000/1000
+
+
+Copa fabrica - 100/0
+Pc - 50/0
+PAL - 50
+Restaurante - 50
+Recebimento - 50
+Vestiario - 100
+Copa ct2a - 50/50
+Copa CT1A- 50/0
+Recepção- 50
