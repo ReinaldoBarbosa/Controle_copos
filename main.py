@@ -1,85 +1,57 @@
-from src.consumo import registrar_consumo
-from src.estoque import atualizar_estoque, salvar_estoque, add_estoque, ler_estoque
-from src.relatorio import gerar_relatorio,sugerir_compra,gerar_dados_relatorio_completo
-from src.email_service import enviar_email_outlook
+import customtkinter as ctk
+
+from src.components.sidebar import Sidebar
+
+from src.views.dashboard import Dashboard
+from src.views.consumo_view import ConsumoView
+from src.views.estoque_view import EstoqueView
+from src.views.relatorio_view import RelatorioView
+from src.views.configuracoes_view import ConfiguracoesView
 
 
+class App(ctk.CTk):
 
-def menu():
-    while True:
-        print("\n" + "="*40)
-        print("🥤 SISTEMA DE CONTROLE DE COPOS")
-        print("="*40)
-        print("1 - Registrar consumo")
-        print("2 - Adicionar estoque")
-        print("3 - Ver estoque")
-        print("4 - Gerar Relatório")
-        print("5 - Sugestão de compra")
-        print("6 - Enviar Relatorio")
-        print("0 - Sair")
+    def __init__(self):
+        super().__init__()
 
-        opcao = input("\nEscolha: ").strip()
+        self.title("Controle Inteligente de Copos")
+        self.geometry("1400x800")
 
-        # 🔹 REGISTRAR CONSUMO
-        if opcao == '1':
+        ctk.set_appearance_mode("light")
+        ctk.set_default_color_theme("blue")
 
-            modo = input("⚠️ Está sem copo 110? (s/n): ").lower()
+        self.sidebar = Sidebar(self)
+        self.sidebar.pack(side="left", fill="y")
 
-            print("\n📥 Cole os dados (ENTER vazio para finalizar):")
+        self.container = ctk.CTkFrame(
+            self,
+            fg_color="#F4F7FB"
+        )
 
-            linhas = []
-            while True:
-                linha = input()
-                if linha.strip() == "":
-                    break
-                linhas.append(linha)
+        self.container.pack(
+            side="right",
+            fill="both",
+            expand=True
+        )
 
-            dados = registrar_consumo(linhas, modo)
+        self.frames = {}
 
-            if dados:
-                estoque_atualizado = atualizar_estoque(dados)
-                salvar_estoque(estoque_atualizado)
-                print("✅ Consumo registrado e estoque atualizado!")
-            else:
-                print("⚠️ Nenhum dado válido informado.")
+        self.frames["dashboard"] = Dashboard(self.container)
+        self.frames["consumo"] = ConsumoView(self.container)
+        self.frames["estoque"] = EstoqueView(self.container)
+        self.frames["relatorios"] = RelatorioView(self.container)
+        self.frames["config"] = ConfiguracoesView(self.container)
 
-        # 🔹 ADICIONAR ESTOQUE
-        elif opcao == '2':
-            try:
-                qtd_210 = int(input("Quantidade 210ml: "))
-                qtd_110 = int(input("Quantidade 110ml: "))
+        self.trocar_tela("dashboard")
 
-                add_estoque(qtd_210, qtd_110)
-                print("✅ Estoque atualizado!")
+    def trocar_tela(self, nome):
 
-            except ValueError:
-                print("❌ Digite apenas números!")
+        for frame in self.frames.values():
+            frame.pack_forget()
 
-        # 🔹 VER ESTOQUE
-        elif opcao == '3':
-            estoque = ler_estoque()
-
-            print("\n📦 ESTOQUE ATUAL:")
-            print(f"Copos 210ml: {estoque.get('210', 0)}")
-            print(f"Copos 110ml: {estoque.get('110', 0)}")
-
-        # 🔹 RELATÓRIO
-        elif opcao == '4':
-            gerar_relatorio()
-
-        elif opcao == '5':
-            sugerir_compra()
-        elif opcao == '6':
-            dados = gerar_dados_relatorio_completo()  
-            enviar_email_outlook(dados, "reinaldobarbosa034@gmail.com")
-        # 🔹 SAIR
-        elif opcao == '0':
-            print("\n👋 Encerrando sistema...")
-            break
-
-        else:
-            print("❌ Opção inválida!")
+        self.frames[nome].pack(fill="both", expand=True)
 
 
 if __name__ == "__main__":
-    menu()
+    app = App()
+    app.mainloop()
